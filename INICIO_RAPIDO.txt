@@ -1,0 +1,144 @@
+GUÍA RÁPIDA DE INICIO
+=====================
+
+✅ IMPLEMENTACIÓN COMPLETADA:
+
+📁 ESTRUCTURA DEL PROYECTO:
+├── Frontend/
+│   ├── index.html    → Página con 2 tarjetas (Maestro/Estudiante)
+│   ├── styles.css    → Diseño negro y rojo
+│   └── script.js     → Lógica de selección y formularios
+├── Backend/
+│   ├── server.js                    → Servidor Express
+│   ├── routes/
+│   │   ├── auth.js                  → Login/Registro
+│   │   ├── students.js              → Gestión de estudiantes
+│   │   └── teachers.js              → Gestión de maestros
+│   ├── controllers/
+│   │   ├── authController.js        → Funciones de autenticación
+│   │   ├── studentController.js     → Funciones de estudiantes
+│   │   └── teacherController.js     → Funciones de maestros
+│   └── database/
+│       ├── config.js                → Conexión MySQL
+│       └── setup.sql                → Script de BD
+├── package.json                      → Dependencias
+├── .env.example                      → Variables de entorno
+└── README.md                         → Documentación completa
+
+🎨 COLORES UTILIZADOS:
+• Rojo: #ff0000 (Elementos principales)
+• Negro: #1a1a1a (Fondo y textos)
+• Blanco: #ffffff (Tarjetas)
+
+📊 TABLAS DE BASE DE DATOS CREADAS:
+1. students     → Nombre, Apellidos, Documento, Código, Email, Contraseña, etc.
+2. teachers     → Nombre, Apellidos, Documento, Código, Email, Contraseña, etc.
+3. sessions     → Registro de logins/logouts
+4. attendance   → Para futura gestión de asistencia
+
+🚀 PASOS PARA EJECUTAR:
+
+1. Instalar dependencias:
+   npm install
+
+2. Configurar base de datos (IMPORTANTE):
+   mysql -u root -p < Backend/database/setup.sql
+   
+   O copiar el contenido de Backend/database/setup.sql 
+   y ejecutarlo en MySQL Workbench
+
+3. Configurar variables de entorno:
+   - Copiar .env.example a .env
+   - Editar .env con tus credenciales MySQL
+
+4. Iniciar el servidor:
+   npm start
+
+5. Abrir navegador:
+   http://localhost:3000
+
+✨ CARACTERÍSTICAS:
+✅ Interfaz moderna con tarjetas de selección
+✅ Formularios de Login y Registro responsivos
+✅ Registro de usuarios en MySQL
+✅ Contraseñas encriptadas (bcryptjs)
+✅ Autenticación con JWT (24 horas)
+✅ API REST completa
+✅ Búsqueda y listado de usuarios
+✅ Registro de sesiones
+✅ Validaciones en frontend y backend
+✅ Diseño responsivo (funciona en móviles)
+
+🔒 SEGURIDAD:
+• Contraseñas encriptadas con bcryptjs
+• Autenticación JWT
+• CORS habilitado
+• Validación de datos en entrada
+• Índices en BD para búsquedas rápidas
+
+📱 RESPONSIVO:
+La interfaz se adapta perfectamente a dispositivos móviles, tablets y escritorio.
+
+🔗 API ENDPOINTS:
+
+AUTENTICACIÓN:
+POST   /auth/register          → Registrar nuevo usuario
+POST   /auth/login             → Iniciar sesión
+GET    /auth/verify            → Verificar token
+
+ESTUDIANTES:
+GET    /api/students           → Lista de estudiantes
+GET    /api/students/:id       → Estudiante por ID
+GET    /api/students/search/:term → Buscar estudiantes
+
+MAESTROS:
+GET    /api/teachers           → Lista de maestros
+GET    /api/teachers/:id       → Maestro por ID
+GET    /api/teachers/search/:term → Buscar maestros
+
+📝 EJEMPLO DE REGISTRO:
+{
+  "name": "Juan",
+  "lastname": "Pérez",
+  "document": "12345678",
+  "code": "EST001",
+  "email": "juan@ejemplo.com",
+  "password": "password123",
+  "role": "student"
+}
+
+📝 EJEMPLO DE LOGIN:
+{
+  "email": "juan@ejemplo.com",
+  "password": "password123",
+  "role": "student"
+}
+
+⚠️ PRÓXIMOS PASOS (OPCIONAL):
+□ Crear dashboard para estudiantes
+□ Crear dashboard para maestros
+□ Implementar sistema de asistencia
+□ Integrar reconocimiento facial
+□ Agregar recuperación de contraseña
+□ Implementar 2FA
+
+❓ PROBLEMAS COMUNES:
+
+"Error de conexión MySQL":
+- Verifica que MySQL esté corriendo
+- Comprueba credenciales en .env
+- Asegúrate que la BD fue creada
+
+"Puerto 3000 ya está en uso":
+- Cambia PORT en .env a otro puerto (3001, 3002, etc.)
+
+"Módulos no encontrados":
+- Ejecuta: npm install
+
+"CORS error":
+- Verifica que el frontend acceda a http://localhost:3000
+
+¿DUDAS?
+Revisa el README.md para más detalles técnicos.
+
+¡PROYECTO LISTO PARA USAR! 🎉

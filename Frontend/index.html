@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North College Facial - Selecciona tu rol</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>North College Facial</h1>
+            <p>Sistema de Registro y Autenticación</p>
+        </div>
+
+        <!-- Sección de Tarjetas -->
+        <div class="cards-section">
+            <div class="card teacher-card" onclick="selectRole('teacher')">
+                <div class="card-icon">👨‍🏫</div>
+                <h2>Soy Maestro</h2>
+                <p>Acceder como docente</p>
+            </div>
+
+            <div class="card student-card" onclick="selectRole('student')">
+                <div class="card-icon">👨‍🎓</div>
+                <h2>Soy Estudiante</h2>
+                <p>Acceder como estudiante</p>
+            </div>
+        </div>
+
+        <!-- Sección de Autenticación -->
+        <div class="auth-section">
+            <div class="auth-header">
+                <div>
+                    <h2 id="authTitle">Iniciar Sesión</h2>
+                    <p id="selectedRoleText">Selecciona si eres docente o alumno</p>
+                </div>
+                <span class="role-badge" id="roleBadge">SIN ROL</span>
+            </div>
+
+            <div class="auth-toggle">
+                <button class="toggle-btn active" onclick="switchAuth('login')">
+                    Iniciar Sesión
+                </button>
+                <button class="toggle-btn" onclick="switchAuth('register')">
+                    Registrarse
+                </button>
+            </div>
+
+            <p id="roleSelected" class="role-note">
+                Selecciona tu rol arriba para continuar
+            </p>
+
+            <!-- Formulario de Login -->
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Correo Electrónico:</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Contraseña">
+                </div>
+                <button type="submit" class="btn-submit">Iniciar Sesión</button>
+                <p class="switch-link">¿No tienes cuenta? <a href="#" onclick="switchAuth('register'); return false;">Regístrate aquí</a></p>
+            </form>
+
+            <!-- Formulario de Registro -->
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regName">Nombre:</label>
+                    <input type="text" id="regName" name="name" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="regLastname">Apellido:</label>
+                    <input type="text" id="regLastname" name="lastname" required placeholder="Tu apellido">
+                </div>
+                <div class="form-group">
+                    <label for="regDocument">Documento:</label>
+                    <input type="text" id="regDocument" name="document" required placeholder="Tu documento">
+                </div>
+                <div class="form-group">
+                    <label for="regCode">Código:</label>
+                    <input type="text" id="regCode" name="code" required placeholder="Tu código">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo Electrónico:</label>
+                    <input type="email" id="regEmail" name="email" required placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña:</label>
+                    <input type="password" id="regPassword" name="password" required placeholder="Contraseña">
+                </div>
+                <button type="submit" class="btn-submit">Registrarse</button>
+                <p class="switch-link">¿Ya tienes cuenta? <a href="#" onclick="switchAuth('login'); return false;">Inicia sesión</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
